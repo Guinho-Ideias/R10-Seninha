@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema R10 Seninha Top - Otimize suas Apostas</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0a5c1f;
+            --secondary: #118c30;
+            --accent: #ffcc00;
+            --dark: #111827;
+            --light: #f3f4f6;
+            --text: #374151;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* UTILITARIOS */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .text-center { text-align: center; }
+        .highlight { color: var(--accent); font-weight: bold; }
+
+        /* BOTOES */
+        .btn {
+            display: inline-block;
+            padding: 18px 35px;
+            font-size: 18px;
+            font-weight: bold;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            text-align: center;
+        }
+
+        .btn-buy {
+            background-color: var(--accent);
+            color: #000;
+            box-shadow: 0 6px 15px rgba(255, 204, 0, 0.4);
+            animation: pulse 2s infinite;
+        }
+        .btn-buy:hover { transform: translateY(-3px); background-color: #e6b800; }
+
+        .btn-test {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        .btn-test:hover { background-color: rgba(255,255,255,0.1); }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 204, 0, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(255, 204, 0, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 204, 0, 0); }
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%);
+            color: white;
+            padding: 80px 0 60px;
+        }
+        
+        .hero h1 {
+            font-size: 42px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* FEATURES / COMO FUNCIONA */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 32px;
+            color: var(--dark);
+            margin-bottom: 50px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            text-align: center;
+            border-top: 4px solid var(--secondary);
+        }
+
+        .feature-card i {
+            font-size: 40px;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        /* PROVAS SOCIAIS (CARROSSEL) */
+        .proof-section {
+            background-color: var(--dark);
+            color: white;
+        }
+
+        .proof-section .section-title {
+            color: white;
+        }
+
+        .carousel-wrapper {
+            position: relative;
+            max-width: 350px; /* Largura ideal para prints de celular */
+            margin: 0 auto 40px auto;
+            border-radius: 12px;
+            border: 4px solid var(--secondary);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            overflow: hidden;
+            background: #000;
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 18px;
+            cursor: pointer;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+        }
+
+        .carousel-btn:hover {
+            background: var(--accent);
+            color: black;
+        }
+
+        .carousel-btn.prev { left: 10px; }
+        .carousel-btn.next { right: 10px; }
+
+        /* GARANTIA & OFERTA */
+        .offer-box {
+            background: white;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border: 2px solid var(--primary);
+        }
+
+        .price {
+            font-size: 52px;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 15px 0 25px;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: #9ca3af;
+            font-size: 20px;
+        }
+
+        /* FAQ */
+        .faq-item {
+            background: white;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .faq-question {
+            padding: 20px;
+            font-weight: bold;
+            color: var(--dark);
+        }
+        .faq-answer {
+            padding: 0 20px 20px;
+            color: var(--text);
+        }
+
+        /* FOOTER */
+        footer {
+            background: #000;
+            color: #6b7280;
+            padding: 40px 0;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 32px; }
+            .hero-buttons { flex-direction: column; }
+            .btn { width: 100%; }
+            .offer-box { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO SECTION -->
+    <header class="hero text-center">
+        <div class="container">
+            <h1>O Segredo Matemático da Seninha:<br> <span class="highlight">Exclua 10 Dezenas e Multiplique seus Prêmios</span></h1>
+            <p>Jogue com 50 dezenas desdobradas em 23 jogos de 40 números. Se as 6 sorteadas estiverem entre as suas 50, <strong>você pode pegar de 2 até 9 bilhetes premiados com 6 acertos!</strong></p>
+            
+            <div class="hero-buttons">
+                <a href="#comprar" class="btn btn-buy"><i class="fa-solid fa-unlock-keyhole"></i> Quero Ter Acesso Agora</a>
+                <a href="https://guinhodobicho.github.io/R10-Seninha-Top" target="_blank" class="btn btn-test"><i class="fa-solid fa-flask"></i> Testar Sistema Grátis</a>
+            </div>
+            <p style="margin-top: 15px; font-size: 14px; color: #ccc;"><i class="fa-solid fa-shield-check"></i> Acesso imediato e vitalício. Pagamento seguro.</p>
+        </div>
+    </header>
+
+    <!-- COMO FUNCIONA -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title text-center">Por que o Sistema R10 Funciona?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fa-solid fa-filter"></i>
+                    <h3>Exclusão Cirúrgica</h3>
+                    <p>Ao invés de tentar adivinhar o que vai dar, você só precisa escolher 10 números que você acha que <strong>NÃO</strong> vão sair. Mais fácil, não é?</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fa-solid fa-calculator"></i>
+                    <h3>Matemática a seu Favor</h3>
+                    <p>Suas 50 dezenas restantes são combinadas por um algoritmo avançado em 23 cartelas estratégicas de 40 números cada.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fa-solid fa-coins"></i>
+                    <h3>Efeito Multiplicador</h3>
+                    <p>Acertando as 6 dezenas dentro do seu grupo de 50, a matriz garante prêmios múltiplos. Você não ganha uma vez, ganha de 2 a 9 vezes no mesmo sorteio.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROVA SOCIAL (CARROSSEL) -->
+    <section class="section proof-section text-center">
+        <div class="container">
+            <h2 class="section-title">Resultados de Quem Usa a Inteligência a seu Favor</h2>
+            <p style="margin-bottom: 40px; font-size: 18px;">Veja a movimentação gerada por quem parou de depender apenas da "sorte cega".</p>
+            
+            <div class="carousel-wrapper">
+                <div class="carousel-track" id="carouselTrack">
+                    <!-- Todos os 19 Prints do Mercado Pago -->
+                    <div class="carousel-slide"><img src="https://i.ibb.co/XZNTs7G6/Screenshot-2026-03-09-16-45-50-508-com-mercadopago-wallet.jpg" alt="Comprovante 1" loading="lazy"></div>
+                    <div class="carousel-slide"><img src="https://i.ibb.co/5WmtK7B7/Screenshot-2026-03-12-11-44-30-585-com-mercadopago-wallet.jpg" alt="Comprovante 2" loading="lazy"></div>
+                    <div class="carousel-slide"><img src="https://i.ibb.co/ymf17gQ1/Screenshot-2026-03-17-11-40-31-104-com-mercadopago-wallet.jpg" alt="Comprovante 3" loading="lazy"></div>
+                    <div class="carousel-slide"><img src="https://i.ibb.co/bjq7QmVc/Screenshot-2026-03-18-21-47-25-404-com-mercadopago-wallet.jpg" alt="Comprovante 4" loading="lazy"></div>
+                    <div class="carousel-slide"><img src="https://i.ibb.co/twpb6WCS/Screenshot-2026-03-20-14-37-05-826-com-mercadopago-wallet.jpg" alt="Comprovante 5" loading="lazy"></div>
+                    <div class="carousel-slide"><img src="https://i.ibb.co/cKRSsXxP/Screenshot-2026-03-24-18-31-08-405-com-mercadopago-wallet.jpg" alt="Comprovante 6" loading="lazy"></div>
+                    <div class="carousel-slide"><img src="https://i.ibb.co/bRmFqQs3/Screenshot-2026-03-25-17-25-24-457-com-mercadopago-wallet.jpg" alt="Comprovante 7" loading="lazy"></div>
+                    <div class="carousel-slide"><img src="https://i.ibb.co/Q3z6B49H/Screenshot-2026-03-26-12-10-20-528-com-mercadopago-wallet.jpg" alt="Comprovante 8" loading="lazy"></div>
+                    <div class="carousel-slide"><img src="https://i.ibb.co/NnYxhwWy/Screenshot-2026-03-31-04-43-17-057-com-mercadopago-wallet.jpg" alt="Comprovante 9" loading="lazy"></div>
+                    <div class="carousel-slide"><img src="https://i.ibb.co/ccSn9gR7/Screenshot-2026-03-31-12-13-51-579-com-mercadopago-wallet.jpg" alt="Comprovante 10" loading="lazy"></div>
+                    <div class="carousel-slide"><img src="https://i.ibb.co/DhMYb8z/Screenshot-2026-04-01-10-15-09-222-com-mercadopago-wallet.jpg" alt="Comprovante 11" loading="lazy"></div>
+                    <div class="carousel-slide"><img src="https://i.ibb.co/G43rmT8x/Screenshot-2026-04-02-15-13-05-266-com-mercadopago-wallet.jpg" alt="Comprovante 12" loading="lazy"></div>
+                    <div class="carousel-slide"><img src="https://i.ibb.co/DPfr6472/Screenshot-2026-04-09-10-16-14-187-com-mercadopago-wallet.jpg" alt="Comprovante 13" loading="lazy"></div>
+                    <div class="carousel-slide"><img src="https://i.ibb.co/pj8wddL7/Screenshot-2026-04-16-08-11-41-217-com-mercadopago-wallet.jpg" alt="Comprovante 14" loading="lazy"></div>
+                    <div class="carousel-slide"><img src="https://i.ibb.co/nsykB11y/Screenshot-2026-04-20-18-38-08-702-com-mercadopago-wallet.jpg" alt="Comprovante 15" loading="lazy"></div>
+                    <div class="carousel-slide"><img src="https://i.ibb.co/7xQrTLXf/Screenshot-2026-05-04-10-10-28-986-com-mercadopago-wallet.jpg" alt="Comprovante 16" loading="lazy"></div>
+                    <div class="carousel-slide"><img src="https://i.ibb.co/0yd7yM4W/Screenshot-2026-05-15-18-41-48-932-com-mercadopago-wallet.jpg" alt="Comprovante 17" loading="lazy"></div>
+                    <div class="carousel-slide"><img src="https://i.ibb.co/GQ3tdDb8/Screenshot-2026-05-21-18-55-01-618-com-mercadopago-wallet.jpg" alt="Comprovante 18" loading="lazy"></div>
+                    <div class="carousel-slide"><img src="https://i.ibb.co/k63qtTSr/Screenshot-2026-05-22-14-38-12-342-com-mercadopago-wallet.jpg" alt="Comprovante 19" loading="lazy"></div>
+                </div>
+                <!-- Botões de Navegação -->
+                <button class="carousel-btn prev" onclick="moverCarrossel(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+                <button class="carousel-btn next" onclick="moverCarrossel(1)"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+            
+            <a href="#comprar" class="btn btn-buy" style="margin-top: 10px;">Quero Ter Esses Resultados</a>
+        </div>
+    </section>
+
+    <!-- CTA / OFERTA -->
+    <section class="section" id="comprar" style="background-color: var(--light);">
+        <div class="container text-center">
+            <div class="offer-box">
+                <h2 style="font-size: 28px; margin-bottom: 20px; color: var(--dark);">Liberte o Acesso Completo ao R10 Seninha Top</h2>
+                <p style="font-size: 18px; margin-bottom: 20px;">Chega de jogar dinheiro fora com apostas no escuro. Adquira a ferramenta que faz a matemática trabalhar por você.</p>
+                
+                <ul style="list-style: none; text-align: left; max-width: 400px; margin: 0 auto 30px; line-height: 2;">
+                    <li><i class="fa-solid fa-check" style="color: var(--secondary);"></i> Gerador R10 Vitalício</li>
+                    <li><i class="fa-solid fa-check" style="color: var(--secondary);"></i> Conferidor Automático de Ganhos</li>
+                    <li><i class="fa-solid fa-check" style="color: var(--secondary);"></i> Pode usar no Celular ou Computador</li>
+                    <li><i class="fa-solid fa-check" style="color: var(--secondary);"></i> Suporte Exclusivo</li>
+                </ul>
+
+                <div class="old-price">De R$ 97,00 por apenas</div>
+                <div class="price">R$ 40,00</div>
+                
+                <!-- LINK ATUALIZADO DO MERCADO PAGO -->
+                <a href="https://mpago.la/2v5syPv" target="_blank" class="btn btn-buy" style="width: 100%; max-width: 400px;"><i class="fa-solid fa-cart-shopping"></i> COMPRAR AGORA</a>
+                
+                <p style="margin-top: 20px; font-size: 12px; color: #666;"><i class="fa-solid fa-lock"></i> Pagamento 100% seguro via Mercado Pago.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title text-center">Perguntas Frequentes</h2>
+            <div style="max-width: 800px; margin: 0 auto;">
+                <div class="faq-item">
+                    <div class="faq-question">O sistema aposta por mim?</div>
+                    <div class="faq-answer">Não. O sistema R10 é um <b>gerador matemático de combinações</b>. Ele te entrega os 23 jogos prontos. Você deve copiar esses jogos e registrá-los na banca ou aplicativo de loteria alternativa da sua preferência.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">É garantido que vou ganhar?</div>
+                    <div class="faq-answer">A garantia matemática funciona da seguinte forma: <b>SE</b> as 6 dezenas sorteadas estiverem dentro das 50 dezenas que você escolheu (ou seja, você não excluiu nenhum número sorteado), o sistema garante a pontuação máxima em múltiplos cartões. A matemática é exata, a sorte é acertar a exclusão.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Preciso pagar mensalidade?</div>
+                    <div class="faq-answer">Não! O pagamento é único. Uma vez adquirido, o sistema é seu e você pode usá-lo para gerar quantos fechamentos quiser, para sempre.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="text-center">
+        <div class="container">
+            <p><strong>Aviso Legal:</strong> Este sistema é uma ferramenta matemática de otimização combinatória. Não somos uma casa de apostas, não recebemos apostas e não prometemos enriquecimento fácil. Loteria é jogo de risco. Jogue com responsabilidade e apenas dinheiro que não fará falta.</p>
+            <p style="margin-top: 20px;">Proibido para menores de 18 anos.</p>
+            <p style="margin-top: 20px;">&copy; 2026 R10 Seninha Top. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- SCRIPT DO CARROSSEL -->
+    <script>
+        let slideAtual = 0;
+        const track = document.getElementById('carouselTrack');
+        const slides = document.querySelectorAll('.carousel-slide');
+        const totalSlides = slides.length;
+        let intervalo;
+
+        function atualizarCarrossel() {
+            track.style.transform = `translateX(-${slideAtual * 100}%)`;
+        }
+
+        function moverCarrossel(direcao) {
+            slideAtual += direcao;
+            if (slideAtual >= totalSlides) slideAtual = 0;
+            if (slideAtual < 0) slideAtual = totalSlides - 1;
+            atualizarCarrossel();
+            resetarIntervalo(); // Pausa o tempo se o usuário clicar manualmente
+        }
+
+        function playCarrossel() {
+            intervalo = setInterval(() => {
+                moverCarrossel(1);
+            }, 3000); // Muda a imagem a cada 3 segundos
+        }
+
+        function resetarIntervalo() {
+            clearInterval(intervalo);
+            playCarrossel();
+        }
+
+        // Inicia o carrossel automático
+        playCarrossel();
+    </script>
+</body>
+</html>
